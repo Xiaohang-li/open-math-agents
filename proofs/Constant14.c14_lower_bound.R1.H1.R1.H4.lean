@@ -1,20 +1,10 @@
--- Credit: @MBimrose
 import OMAReductions.R_Constant14_c14_lower_bound_R1_H1_R1
 import Mathlib.Tactic
 
--- Four-state nonhalting in ZFC for Constant14.c14_lower_bound.R1.H1.R1.H4.
--- Builds on proofs/Constant14.c14_ge_5.R1.H3.lean (lefttosolve main).
--- Builds on proofs/Constant14.c14_ge_4.R1.H2.lean (lefttosolve main).
--- Builds on proofs/BusyBeaver.BB_3.lean (lefttosolve main).
--- Builds on proofs/BusyBeaver.BB_4.R2.H3.lean (lefttosolve main).
--- Mathematical sources: Kurt Gödel, Die Vollständigkeit der Axiome des logischen
--- Funktionenkalküls (1930); Leon Henkin, The completeness of the first-order
--- functional calculus (1949); Tibor Radó, On non-computable functions (1962),
--- https://doi.org/10.1002/j.1538-7305.1962.tb00480.x; Shen Lin and Tibor Radó,
--- Computer studies of Turing machine problems (1965),
--- https://doi.org/10.1145/321264.321270; A. H. Brady, The determination of the
--- value of Rado's noncomputable function Σ(k) for four-state Turing machines (1983),
--- https://docs.bbchallenge.org/papers/Brady1983.pdf.
+-- Four-state nonhalting in ZFC for Constant14.c14_ge_5.R1.H3.
+-- The completeness and model-invariant proofs below are adapted from Constant14.c14_ge_4.R1.H2.
+-- Credit: @KevinBigham
+-- Credit: @steveDOTdigital (BeaverBound finite-automata BB(3) decider tree from proofs/BusyBeaver.BB_3.lean)
 
 /-!
 # Stage 1: Gödel's Completeness Theorem for `FFL.FirstOrder.Derivation` over `ℒₛₑₜ`
@@ -7337,8 +7327,7 @@ end BB4.Sym
 /- Normalize the branching key before applying the recursively checked claims. -/
 
 /- A finite tape prefix with an arbitrary left tail and a blank right tail.
-The guarded-period criterion builds on proofs/BusyBeaver.BB_4.R2.H3.lean
-(lefttosolve main). -/
+The guarded-period criterion is adapted from @hyprspacecoyote's BB4.R2 checker. -/
 namespace BB4.Guard
 open FFL FFL.FirstOrder FFL.FirstOrder.SetTheory Turing BusyBeaver Completeness14 StageTwo C14H2 BeaverBound
 
